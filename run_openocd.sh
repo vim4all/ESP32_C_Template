@@ -9,8 +9,16 @@
 #
 # Usage: ./run_openocd.sh
 
-OPENOCD="$HOME/.espressif/tools/openocd-esp32/v0.12.0-esp32-20260304/openocd-esp32/bin/openocd"
-SCRIPTS="$(dirname "$OPENOCD")/../share/openocd/scripts"
+# Use the OpenOCD that ESP-IDF installed: export.sh puts it on PATH and sets
+# OPENOCD_SCRIPTS, so this keeps working after an ESP-IDF update and inside
+# the dev container.
+unset IDF_PYTHON_ENV_PATH
+source "${IDF_PATH:-$HOME/esp/esp-idf}/export.sh" >/dev/null 2>&1
+
+if ! command -v openocd >/dev/null; then
+    echo "Error: openocd not found — run ./install_esp_idf.sh first"
+    exit 1
+fi
 
 echo "✅ OpenOCD launched (GDB server on :3333, telnet on :4444)"
 # ESP_RTOS none: OpenOCD's default FreeRTOS-aware backend creates a GDB
@@ -28,7 +36,7 @@ echo "✅ OpenOCD launched (GDB server on :3333, telnet on :4444)"
 # handshake never completes and boot hangs forever inside
 # start_other_core() (cpu_start.c). Both cores must stay under OpenOCD's
 # SMP target for the app to boot at all.
-"$OPENOCD" -s "$SCRIPTS" \
+openocd -s "$OPENOCD_SCRIPTS" \
     -c "set ESP_RTOS none" \
     -f board/esp32s3-builtin.cfg
 echo "✅ OpenOCD closed"

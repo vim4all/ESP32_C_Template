@@ -8,6 +8,9 @@ firmware.
 The example app is a FreeRTOS task blinking two LEDs (GPIO 4 and 5) through a
 small GPIO helper module.
 
+**Step-by-step guide:** [ESP32-S3 project template in C: build, flash and debug
+with ESP-IDF v6](https://vim4all.github.io/posts/ESP32-C-Template/)
+
 ## Features
 
 - **ESP-IDF v6.0.1**, CMake project layout, target `esp32s3` (4 MB flash)
@@ -19,11 +22,14 @@ small GPIO helper module.
 
 ## Quick start
 
+Click **Use this template** on GitHub to get a copy with its own history, or clone it:
+
 ```bash
 git clone https://github.com/vim4all/ESP32_C_Template.git my_project
 cd my_project
 
 ./install_esp_idf.sh      # one-time: installs ESP-IDF v6.0.1 into ~/esp/esp-idf (Debian/Ubuntu)
+                          # then log out and back in once (dialout group)
 ./run_rebuild.sh          # build and flash
 ./run_terminal.sh         # serial console (exit: Ctrl-A Ctrl-X)
 ```
@@ -35,11 +41,11 @@ is already inside the image.
 
 | Script | What it does |
 |---|---|
-| `install_esp_idf.sh` | Installs apt prerequisites and ESP-IDF v6.0.1 to `~/esp/esp-idf`, adds it to `~/.bashrc` |
+| `install_esp_idf.sh` | Installs apt prerequisites (including `picocom`) and ESP-IDF v6.0.1 to `~/esp/esp-idf`, adds it to `~/.bashrc`, adds you to `dialout` and installs OpenOCD's udev rule for the USB-JTAG |
 | `run_rebuild.sh [port]` | `idf.py build`, then flashes if the build succeeds |
 | `run_flash.sh [port]` | Flashes the existing build |
 | `run_terminal.sh [port]` | Opens the serial console with `picocom` at 115200 baud |
-| `run_openocd.sh` | Starts OpenOCD for the ESP32-S3 USB-JTAG (GDB on `:3333`, telnet on `:4444`) |
+| `run_openocd.sh` | Starts ESP-IDF's OpenOCD for the ESP32-S3 USB-JTAG (GDB on `:3333`, telnet on `:4444`) |
 
 The default port is `/dev/ttyACM0` (built-in USB Serial/JTAG). For an external
 UART bridge, pass the port explicitly, e.g. `./run_flash.sh /dev/ttyUSB0`.

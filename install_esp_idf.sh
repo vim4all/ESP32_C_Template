@@ -21,7 +21,8 @@ sudo apt-get install -y \
     git wget flex bison gperf \
     python3 python3-pip python3-venv python3-setuptools \
     cmake ninja-build ccache \
-    libffi-dev libssl-dev dfu-util libusb-1.0-0
+    libffi-dev libssl-dev dfu-util libusb-1.0-0 \
+    picocom
 
 # ── 2. clone / update ESP-IDF ────────────────────────────────────────────────
 mkdir -p "$HOME/esp"
@@ -62,6 +63,28 @@ else
     sudo usermod -aG dialout "$USER"
 fi
 
+# ── 6. udev rule so OpenOCD can open the USB-JTAG without root ───────────────
+UDEV_RULES="/etc/udev/rules.d/60-openocd.rules"
+if [ -f "$UDEV_RULES" ]; then
+    warn "$UDEV_RULES already present — skipping."
+else
+    # export.sh sets OPENOCD_SCRIPTS to the OpenOCD this ESP-IDF installed
+    OPENOCD_RULES="$(
+        set +eu
+        unset IDF_PYTHON_ENV_PATH
+        . "$IDF_DIR/export.sh" >/dev/null 2>&1
+        echo "${OPENOCD_SCRIPTS:-}/../contrib/60-openocd.rules"
+    )"
+    if [ -f "$OPENOCD_RULES" ]; then
+        info "Installing the OpenOCD udev rule to $UDEV_RULES..."
+        sudo install -m 644 "$OPENOCD_RULES" "$UDEV_RULES"
+        sudo udevadm control --reload-rules
+        sudo udevadm trigger
+    else
+        warn "OpenOCD udev rule not found — JTAG debugging may need root."
+    fi
+fi
+
 # ── done ─────────────────────────────────────────────────────────────────────
 echo ""
 info "Installation complete."
@@ -75,11 +98,11 @@ echo "   in this shell — it clears the stale Python env path.)"
 echo ""
 echo "  Future terminals will load it automatically via .bashrc."
 echo ""
-echo "  To build this project:"
+echo "  To build and flash this project (board on its native USB port):"
 echo "      cd $(pwd)"
-echo "      idf.py build"
+echo "      ./run_rebuild.sh"
 echo ""
-echo "  To flash:"
-echo "      idf.py -p /dev/ttyUSB0 flash monitor"
+echo "  To open the serial console:"
+echo "      ./run_terminal.sh"
 echo ""
 warn "If you were just added to 'dialout', log out and back in before flashing."
