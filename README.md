@@ -12,6 +12,7 @@
 ![OpenOCD](https://img.shields.io/badge/OpenOCD-USB--JTAG-2E7D32)
 ![Dev Container](https://img.shields.io/badge/Dev_Container-espressif%2Fidf-2496ED?logo=docker&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-blue)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25626044.svg)](https://doi.org/10.5281/zenodo.25626044)
 
 </div>
 
@@ -123,6 +124,31 @@ install_esp_idf.sh          one-time ESP-IDF install
 
 - [STM32_C_Template](https://github.com/vim4all/STM32_C_Template): the same idea for the STM32G431 with CubeMX, CMake and OpenOCD
 - [MicroPython on ESP32](https://github.com/vim4all/Lectures_MicroPython_for_ESP32): course book and lab works (in Ukrainian)
+
+## 📝 How to cite
+
+If the template helps your research or teaching, you can cite it. It is archived on [Zenodo](https://doi.org/10.5281/zenodo.25626044) with a DOI that always leads to the latest version:
+
+> Pakhaliuk, B. (2026). *ESP32 C Template: an ESP-IDF v6 firmware project for the ESP32-S3* (Version 2026.12) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25626044](https://doi.org/10.5281/zenodo.25626044)
+
+<details>
+<summary>BibTeX</summary>
+
+```bibtex
+@software{pakhaliuk2026esp32template,
+  author    = {Pakhaliuk, Bohdan},
+  title     = {ESP32 C Template: an ESP-IDF v6 firmware project for the ESP32-S3},
+  year      = {2026},
+  version   = {2026.12},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25626044},
+  url       = {https://doi.org/10.5281/zenodo.25626044}
+}
+```
+
+</details>
+
+Starting your own project from this template? Delete `CITATION.cff`: it describes the template, not your project.
 
 ## 📄 License
 

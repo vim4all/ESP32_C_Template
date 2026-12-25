@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this template in your work, please cite it as below."
+type: software
+title: "ESP32 C Template: an ESP-IDF v6 firmware project for the ESP32-S3"
+abstract: "A minimal ESP-IDF v6 project template in C for the ESP32-S3, with flashing, console and JTAG debugging over the native USB port, one script per step and a dev container."
+authors:
+  - family-names: Pakhaliuk
+    given-names: Bohdan
+    orcid: "https://orcid.org/0000-0002-2303-5084"
+version: "2026.12"
+date-released: "2026-12-25"
+doi: "10.5281/zenodo.25626044"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25626044"
+    description: "Zenodo, all versions (resolves to the latest)"
+  - type: doi
+    value: "10.5281/zenodo.25626045"
+    description: "Zenodo, version 2026.12"
+license: MIT
+repository-code: "https://github.com/vim4all/ESP32_C_Template"
+keywords:
+  - "ESP32"
+  - "ESP32-S3"
+  - "ESP-IDF"
+  - "FreeRTOS"
+  - "embedded systems"
+  - "firmware"
+  - "OpenOCD"
+  - "project template"
